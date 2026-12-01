@@ -656,6 +656,11 @@ footer.sticky-bottom {
     }
   }
 
+  h2.pub-section {
+    margin-top: 3rem;
+    scroll-margin-top: 5rem; // keep the heading clear of the fixed navbar
+  }
+
   h2.bibliography {
     color: var(--global-divider-color);
     border-top: 1px solid var(--global-divider-color);

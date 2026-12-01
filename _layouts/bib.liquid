@@ -137,11 +137,17 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<em>{{entry.journal}}</em>{% endcapture %}
+      {% if entry.keywords contains 'preprint' %}
+        {% capture entrytype %}<em>{{entry.journal}} preprint</em>{% endcapture %}
+      {% else %}
+        {% capture entrytype %}<em>{{entry.journal}}</em>{% endcapture %}
+      {% endif %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{entry.booktitle}}</em> {% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{entry.school}}</em> {% endcapture %}
+    {% elsif entry.type == 'manual' %}
+      {% capture entrytype %}<em>{{entry.note}}</em>{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
@@ -166,9 +172,11 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% unless entry.type == 'manual' %}
+      <div class="periodical">
+        {{ entry.note | strip }}
+      </div>
+    {% endunless %}
 
     <!-- Links/Buttons -->
     <div class="links">
