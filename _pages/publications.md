@@ -12,6 +12,11 @@ For a more detailed account of my work, please see my [CV](/assets/pdf/kanopkacv
 <!-- _pages/publications.md -->
 <div class="publications">
 
-{% bibliography %}
+{% comment %}
+refs.bib is pulled from github.com/klintkanopka/cv at build time and also holds
+other categories (talks, briefs, chapters); only list papers, preprints, and software.
+The category keyword must come first in the keywords field (e.g. {paper,selected}).
+{% endcomment %}
+{% bibliography --query @*[keywords~=^(paper|preprint|software)] %}
 
 </div>

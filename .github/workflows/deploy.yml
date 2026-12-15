@@ -54,6 +54,12 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  # Fired by the klintkanopka/cv repo after it rebuilds the CV PDF
+  repository_dispatch:
+    types: [cv-updated]
+  # Fallback: rebuild daily in case a dispatch is missed
+  schedule:
+    - cron: "0 9 * * *"
 
 permissions:
   contents: write
@@ -65,6 +71,10 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+      - name: Fetch CV and bibliography from klintkanopka/cv 📄
+        run: |
+          curl -fsSL -o assets/pdf/kanopkacv.pdf https://raw.githubusercontent.com/klintkanopka/cv/main/kanopkacv.pdf
+          curl -fsSL -o _bibliography/refs.bib https://raw.githubusercontent.com/klintkanopka/cv/main/refs.bib
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
