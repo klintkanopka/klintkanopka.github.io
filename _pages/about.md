@@ -24,3 +24,5 @@ I am an Assistant Professor of Applied Statistics in the department of [Applied 
 When I'm not working, I enjoy traveling, trying new food, specialty coffee, games (collectible card, tabletop war, board, and video), and my dog Onions.
 
 My current CV is available for download [here](/assets/pdf/kanopkacv.pdf).
+
+If you're in or around New York City and interested in psychometrics, please check out the [psychometrics.nyc](https://psychometrics.nyc) group and join our mailing list.
